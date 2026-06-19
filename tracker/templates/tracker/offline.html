@@ -1,0 +1,11 @@
+{% extends "tracker/base.html" %}
+{% block title %}Offline — Job Tracker{% endblock %}
+{% block content %}
+<div class="offline-page">
+  <h1>&#128268;</h1>
+  <h2>You're offline</h2>
+  <p>No internet connection. Previously visited pages are still available.</p>
+  <p>You can add applications — they'll sync automatically when you reconnect.</p>
+  <a href="{% url 'application_list' %}" role="button">View Applications</a>
+</div>
+{% endblock %}

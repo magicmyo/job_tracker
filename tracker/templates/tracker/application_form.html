@@ -1,0 +1,13 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} Application — Job Tracker{% endblock %}
+
+{% block content %}
+<h2>{% if object %}Edit application{% else %}Add application{% endif %}</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+  <a href="{% url 'application_list' %}" role="button" class="btn-secondary">Cancel</a>
+</form>
+{% endblock %}

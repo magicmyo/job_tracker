@@ -1,0 +1,579 @@
+/* ================================================================
+   Job Tracker — Theme CSS  (enkodi-theme skill, 11 themes)
+   Apply by setting data-theme="<key>" on <html>.
+   Default: glass
+   ================================================================ */
+
+/* ── glass ── Frosted blur, vivid gradients */
+[data-theme="glass"] {
+  --app-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  --surface-bg: rgba(255, 255, 255, 0.14);
+  --surface-border: 1px solid rgba(255, 255, 255, 0.28);
+  --surface-backdrop: blur(18px);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.48);
+  --accent: #b39ddb;
+  --accent-text: #534AB7;
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --card-border: 1px solid rgba(255, 255, 255, 0.28);
+  --card-shadow: none;
+  --card-radius: 14px;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.25);
+  --btn-secondary-color: #ffffff;
+  --nav-color: rgba(255, 255, 255, 0.82);
+  --font-ui: system-ui, sans-serif;
+  --badge-applied-bg: rgba(255,255,255,0.25); --badge-applied-fg: #ffffff;
+  --badge-reply-bg: rgba(255,255,255,0.18); --badge-reply-fg: #ffe080;
+  --badge-interview-bg: rgba(255,255,255,0.18); --badge-interview-fg: #c8b4ff;
+  --badge-offer-bg: rgba(255,255,255,0.22); --badge-offer-fg: #a0ffb0;
+  --badge-rejected-bg: rgba(255,100,100,0.22); --badge-rejected-fg: #ffaaaa;
+  --badge-no_response-bg: rgba(255,255,255,0.10); --badge-no_response-fg: rgba(255,255,255,0.58);
+  --pico-color: #ffffff;
+  --pico-muted-color: rgba(255,255,255,0.65);
+  --pico-primary: #b39ddb;
+  --pico-primary-hover: #d1c4e9;
+  --pico-primary-inverse: #534AB7;
+  --pico-card-background-color: rgba(255,255,255,0.15);
+  --pico-card-border-color: rgba(255,255,255,0.28);
+  --pico-card-sectioning-background-color: rgba(255,255,255,0.08);
+  --pico-h1-color: #ffffff; --pico-h2-color: #ffffff; --pico-h3-color: #ffffff;
+  --pico-h4-color: #ffffff; --pico-h5-color: rgba(255,255,255,0.85); --pico-h6-color: rgba(255,255,255,0.80);
+  --pico-form-element-background-color: rgba(255,255,255,0.15);
+  --pico-form-element-border-color: rgba(255,255,255,0.35);
+  --pico-form-element-color: #ffffff;
+  --pico-form-element-placeholder-color: rgba(255,255,255,0.50);
+  --pico-table-border-color: rgba(255,255,255,0.20);
+  --pico-table-row-stripped-background-color: rgba(255,255,255,0.06);
+  --pico-font-family: system-ui, sans-serif;
+  --chart-text: #ffffff;
+  --chart-grid: rgba(255, 255, 255, 0.15);
+}
+
+/* ── neo ── Soft shadows, matte clay */
+[data-theme="neo"] {
+  --app-bg: #e0e5ec;
+  --surface-bg: #e0e5ec;
+  --surface-border: none;
+  --surface-backdrop: none;
+  --text-primary: #374151;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --accent: #7c8db5;
+  --accent-text: #ffffff;
+  --card-bg: #e0e5ec;
+  --card-border: none;
+  --card-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+  --card-radius: 14px;
+  --btn-secondary-bg: #a0aec0;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #6b7280;
+  --font-ui: system-ui, sans-serif;
+  --badge-applied-bg: #d0e4f7; --badge-applied-fg: #1e40af;
+  --badge-reply-bg: #fef3c7; --badge-reply-fg: #92400e;
+  --badge-interview-bg: #ede9fe; --badge-interview-fg: #5b21b6;
+  --badge-offer-bg: #d1fae5; --badge-offer-fg: #065f46;
+  --badge-rejected-bg: #fee2e2; --badge-rejected-fg: #991b1b;
+  --badge-no_response-bg: #e2e8f0; --badge-no_response-fg: #475569;
+  --pico-primary: #7c8db5;
+  --pico-primary-hover: #6b7dab;
+  --pico-primary-inverse: #ffffff;
+  --pico-card-background-color: #e0e5ec;
+  --pico-card-box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+  --pico-font-family: system-ui, sans-serif;
+}
+
+/* ── brut ── Bold borders, zero polish */
+[data-theme="brut"] {
+  --app-bg: #f5f0e8;
+  --surface-bg: #ffffff;
+  --surface-border: 3px solid #000000;
+  --surface-backdrop: none;
+  --text-primary: #000000;
+  --text-secondary: #444444;
+  --text-muted: #777777;
+  --accent: #ff3c00;
+  --accent-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: 3px solid #000000;
+  --card-shadow: 5px 5px 0px #000000;
+  --card-radius: 0px;
+  --btn-secondary-bg: #000000;
+  --btn-secondary-color: #ffe000;
+  --nav-color: #000000;
+  --font-ui: monospace, "Courier New";
+  --badge-applied-bg: #e3f2fd; --badge-applied-fg: #000000;
+  --badge-reply-bg: #ffe000; --badge-reply-fg: #000000;
+  --badge-interview-bg: #f3e8ff; --badge-interview-fg: #000000;
+  --badge-offer-bg: #d1fae5; --badge-offer-fg: #000000;
+  --badge-rejected-bg: #ff3c00; --badge-rejected-fg: #ffffff;
+  --badge-no_response-bg: #e5e7eb; --badge-no_response-fg: #000000;
+  --pico-primary: #ff3c00;
+  --pico-primary-hover: #e03000;
+  --pico-primary-inverse: #ffffff;
+  --pico-border-radius: 0;
+  --pico-card-background-color: #ffffff;
+  --pico-card-box-shadow: 5px 5px 0px #000000;
+  --pico-font-family: monospace, "Courier New";
+}
+
+/* ── flat ── Google-style clean elevation */
+[data-theme="flat"] {
+  --app-bg: #f8f9fa;
+  --surface-bg: #ffffff;
+  --surface-border: none;
+  --surface-backdrop: none;
+  --text-primary: #202124;
+  --text-secondary: #5f6368;
+  --text-muted: #9aa0a6;
+  --accent: #1a73e8;
+  --accent-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: none;
+  --card-shadow: 0 1px 4px rgba(0,0,0,0.14);
+  --card-radius: 10px;
+  --btn-secondary-bg: #5f6368;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #5f6368;
+  --font-ui: system-ui, sans-serif;
+  --badge-applied-bg: #e8f0fe; --badge-applied-fg: #1a56c4;
+  --badge-reply-bg: #fef9e7; --badge-reply-fg: #b07d00;
+  --badge-interview-bg: #f3e8fd; --badge-interview-fg: #6200ea;
+  --badge-offer-bg: #e6f4ea; --badge-offer-fg: #137333;
+  --badge-rejected-bg: #fce8e6; --badge-rejected-fg: #c5221f;
+  --badge-no_response-bg: #f1f3f4; --badge-no_response-fg: #5f6368;
+  --pico-primary: #1a73e8;
+  --pico-primary-hover: #1557b0;
+  --pico-primary-inverse: #ffffff;
+  --pico-card-background-color: #ffffff;
+  --pico-card-box-shadow: 0 1px 4px rgba(0,0,0,0.14);
+  --pico-font-family: system-ui, sans-serif;
+}
+
+/* ── cyber ── Neon dark terminal */
+[data-theme="cyber"] {
+  --app-bg: #08080f;
+  --surface-bg: rgba(0, 255, 200, 0.04);
+  --surface-border: 1px solid rgba(0, 255, 200, 0.22);
+  --surface-backdrop: none;
+  --text-primary: #e0ffe8;
+  --text-secondary: rgba(0, 255, 200, 0.65);
+  --text-muted: rgba(0, 255, 200, 0.38);
+  --accent: #00ffc8;
+  --accent-text: #08080f;
+  --card-bg: rgba(0, 255, 200, 0.04);
+  --card-border: 1px solid rgba(0, 255, 200, 0.20);
+  --card-shadow: none;
+  --card-radius: 6px;
+  --btn-secondary-bg: rgba(0,255,200,0.12);
+  --btn-secondary-color: #00ffc8;
+  --nav-color: rgba(0, 255, 200, 0.60);
+  --font-ui: "Share Tech Mono", monospace;
+  --badge-applied-bg: rgba(0,200,255,0.15); --badge-applied-fg: #00e5ff;
+  --badge-reply-bg: rgba(255,200,0,0.12); --badge-reply-fg: #ffd600;
+  --badge-interview-bg: rgba(200,100,255,0.12); --badge-interview-fg: #ea80fc;
+  --badge-offer-bg: rgba(0,255,200,0.15); --badge-offer-fg: #00ffc8;
+  --badge-rejected-bg: rgba(255,0,112,0.12); --badge-rejected-fg: #ff4081;
+  --badge-no_response-bg: rgba(255,255,255,0.06); --badge-no_response-fg: rgba(255,255,255,0.40);
+  --pico-color: #e0ffe8;
+  --pico-muted-color: rgba(0,255,200,0.50);
+  --pico-primary: #00ffc8;
+  --pico-primary-hover: #00e6b4;
+  --pico-primary-inverse: #08080f;
+  --pico-card-background-color: rgba(0,255,200,0.04);
+  --pico-card-border-color: rgba(0,255,200,0.20);
+  --pico-card-sectioning-background-color: rgba(0,255,200,0.06);
+  --pico-h1-color: #e0ffe8; --pico-h2-color: #e0ffe8; --pico-h3-color: #e0ffe8;
+  --pico-h4-color: #e0ffe8; --pico-h5-color: rgba(0,255,200,0.80); --pico-h6-color: rgba(0,255,200,0.65);
+  --pico-form-element-background-color: rgba(0,255,200,0.05);
+  --pico-form-element-border-color: rgba(0,255,200,0.25);
+  --pico-form-element-color: #e0ffe8;
+  --pico-form-element-placeholder-color: rgba(0,255,200,0.35);
+  --pico-table-border-color: rgba(0,255,200,0.15);
+  --pico-table-row-stripped-background-color: rgba(0,255,200,0.03);
+  --pico-font-family: "Share Tech Mono", monospace;
+  --chart-text: #e0ffe8;
+  --chart-grid: rgba(0, 255, 200, 0.15);
+}
+
+/* ── clay ── Puffy pastel 3D surfaces */
+[data-theme="clay"] {
+  --app-bg: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  --surface-bg: rgba(255, 248, 240, 0.90);
+  --surface-border: none;
+  --surface-backdrop: none;
+  --text-primary: #5a2d1a;
+  --text-secondary: #a0735e;
+  --text-muted: #c4a090;
+  --accent: #ff9a7b;
+  --accent-text: #5a2d1a;
+  --card-bg: rgba(255, 248, 240, 0.92);
+  --card-border: none;
+  --card-shadow: 5px 5px 0 rgba(0,0,0,0.06), inset -3px -3px 6px rgba(0,0,0,0.06), inset 3px 3px 8px rgba(255,255,255,0.80);
+  --card-radius: 20px;
+  --btn-secondary-bg: #c4a090;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #8b5e52;
+  --font-ui: system-ui, sans-serif;
+  --badge-applied-bg: #ffd5c8; --badge-applied-fg: #5a2d1a;
+  --badge-reply-bg: #ffe5b4; --badge-reply-fg: #7a4010;
+  --badge-interview-bg: #e8d5f0; --badge-interview-fg: #5a2d5a;
+  --badge-offer-bg: #d5f0d5; --badge-offer-fg: #2d5a2d;
+  --badge-rejected-bg: #f0d5d5; --badge-rejected-fg: #5a2d2d;
+  --badge-no_response-bg: rgba(0,0,0,0.06); --badge-no_response-fg: #a0735e;
+  --pico-primary: #ff9a7b;
+  --pico-primary-hover: #e8896a;
+  --pico-primary-inverse: #5a2d1a;
+  --pico-card-background-color: rgba(255,248,240,0.92);
+  --pico-card-sectioning-background-color: rgba(255,200,160,0.18);
+  --pico-font-family: system-ui, sans-serif;
+}
+
+/* ── retro ── Windows 95 nostalgia */
+[data-theme="retro"] {
+  --app-bg: #c8b8ff;
+  --surface-bg: #c0c0c0;
+  --surface-border: 2px solid #ffffff;
+  --surface-backdrop: none;
+  --text-primary: #000000;
+  --text-secondary: #333333;
+  --text-muted: #666666;
+  --accent: #000080;
+  --accent-text: #ffffff;
+  --card-bg: #c0c0c0;
+  --card-border: none;
+  --card-shadow: 2px 2px 0 #ffffff inset, -2px -2px 0 #808080 inset;
+  --card-radius: 0px;
+  --btn-secondary-bg: #808080;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #000000;
+  --font-ui: monospace, "Courier New";
+  --badge-applied-bg: #d0d0ff; --badge-applied-fg: #000080;
+  --badge-reply-bg: #ffffc0; --badge-reply-fg: #806000;
+  --badge-interview-bg: #e0d0ff; --badge-interview-fg: #400080;
+  --badge-offer-bg: #c0ffc0; --badge-offer-fg: #006000;
+  --badge-rejected-bg: #ffc0c0; --badge-rejected-fg: #800000;
+  --badge-no_response-bg: #c0c0c0; --badge-no_response-fg: #404040;
+  --pico-primary: #000080;
+  --pico-primary-hover: #0000a0;
+  --pico-primary-inverse: #ffffff;
+  --pico-border-radius: 0;
+  --pico-card-background-color: #c0c0c0;
+  --pico-card-box-shadow: 2px 2px 0 #ffffff inset, -2px -2px 0 #808080 inset;
+  --pico-font-family: monospace, "Courier New";
+}
+
+/* ── swiss ── Typography-first, red accent */
+[data-theme="swiss"] {
+  --app-bg: #ffffff;
+  --surface-bg: #f5f5f5;
+  --surface-border: none;
+  --surface-backdrop: none;
+  --text-primary: #000000;
+  --text-secondary: #444444;
+  --text-muted: #888888;
+  --accent: #e30613;
+  --accent-text: #ffffff;
+  --card-bg: #f5f5f5;
+  --card-border: none;
+  --card-border-left: 4px solid #e30613;
+  --card-shadow: none;
+  --card-radius: 0px;
+  --btn-secondary-bg: #444444;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #000000;
+  --font-ui: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --badge-applied-bg: #e8f0fe; --badge-applied-fg: #000000;
+  --badge-reply-bg: #fff3cd; --badge-reply-fg: #000000;
+  --badge-interview-bg: #f8f0ff; --badge-interview-fg: #000000;
+  --badge-offer-bg: #d4edda; --badge-offer-fg: #000000;
+  --badge-rejected-bg: #e30613; --badge-rejected-fg: #ffffff;
+  --badge-no_response-bg: #e5e5e5; --badge-no_response-fg: #444444;
+  --pico-primary: #e30613;
+  --pico-primary-hover: #c00010;
+  --pico-primary-inverse: #ffffff;
+  --pico-border-radius: 0;
+  --pico-card-background-color: #f5f5f5;
+  --pico-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ── aurora ── Dark mesh gradient ambience */
+[data-theme="aurora"] {
+  --app-bg: #0d0d1a;
+  --surface-bg: rgba(100, 50, 255, 0.08);
+  --surface-border: 1px solid rgba(160, 130, 255, 0.18);
+  --surface-backdrop: none;
+  --text-primary: #e8e0ff;
+  --text-secondary: rgba(200, 180, 255, 0.65);
+  --text-muted: rgba(200, 180, 255, 0.38);
+  --accent: #6432ff;
+  --accent-text: #ffffff;
+  --card-bg: rgba(100, 50, 255, 0.08);
+  --card-border: 1px solid rgba(160, 130, 255, 0.18);
+  --card-shadow: none;
+  --card-radius: 14px;
+  --btn-secondary-bg: rgba(160,130,255,0.15);
+  --btn-secondary-color: #c8b4ff;
+  --nav-color: rgba(200, 180, 255, 0.60);
+  --font-ui: system-ui, sans-serif;
+  --badge-applied-bg: rgba(100,200,255,0.12); --badge-applied-fg: #80cfff;
+  --badge-reply-bg: rgba(255,200,0,0.10); --badge-reply-fg: #ffdf60;
+  --badge-interview-bg: rgba(100,50,255,0.18); --badge-interview-fg: #c8b4ff;
+  --badge-offer-bg: rgba(0,220,180,0.12); --badge-offer-fg: #00dcb4;
+  --badge-rejected-bg: rgba(255,50,100,0.12); --badge-rejected-fg: #ff80aa;
+  --badge-no_response-bg: rgba(255,255,255,0.06); --badge-no_response-fg: rgba(200,180,255,0.45);
+  --pico-color: #e8e0ff;
+  --pico-muted-color: rgba(200,180,255,0.50);
+  --pico-primary: #6432ff;
+  --pico-primary-hover: #7848ff;
+  --pico-primary-inverse: #ffffff;
+  --pico-card-background-color: rgba(100,50,255,0.08);
+  --pico-card-border-color: rgba(160,130,255,0.18);
+  --pico-card-sectioning-background-color: rgba(100,50,255,0.10);
+  --pico-h1-color: #e8e0ff; --pico-h2-color: #e8e0ff; --pico-h3-color: #e8e0ff;
+  --pico-h4-color: #e8e0ff; --pico-h5-color: rgba(200,180,255,0.85); --pico-h6-color: rgba(200,180,255,0.70);
+  --pico-form-element-background-color: rgba(100,50,255,0.08);
+  --pico-form-element-border-color: rgba(160,130,255,0.25);
+  --pico-form-element-color: #e8e0ff;
+  --pico-form-element-placeholder-color: rgba(200,180,255,0.35);
+  --pico-table-border-color: rgba(160,130,255,0.14);
+  --pico-table-row-stripped-background-color: rgba(100,50,255,0.04);
+  --pico-font-family: system-ui, sans-serif;
+  --chart-text: #e8e0ff;
+  --chart-grid: rgba(160, 130, 255, 0.18);
+}
+
+/* ── skeu ── Real-world textures, tactile */
+[data-theme="skeu"] {
+  --app-bg: #2c2318;
+  --surface-bg: linear-gradient(180deg, #f5f0e8 0%, #e8e0d0 100%);
+  --surface-border: 1px solid #c8b89a;
+  --surface-backdrop: none;
+  --text-primary: #3a2818;
+  --text-secondary: #8a7060;
+  --text-muted: #b0a090;
+  --accent: #c8a050;
+  --accent-text: #fff8e0;
+  --card-bg: linear-gradient(180deg, #f5f0e8 0%, #e8e0d0 100%);
+  --card-border: 1px solid #c8b89a;
+  --card-shadow: 0 3px 8px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.70);
+  --card-radius: 10px;
+  --btn-secondary-bg: #8a7060;
+  --btn-secondary-color: #fff8e0;
+  --nav-color: #c8b090;
+  --font-ui: Georgia, "Times New Roman", serif;
+  --badge-applied-bg: #e8d8b8; --badge-applied-fg: #3a2818;
+  --badge-reply-bg: #f0e0a0; --badge-reply-fg: #5a3800;
+  --badge-interview-bg: #d8c8e8; --badge-interview-fg: #3a1858;
+  --badge-offer-bg: #c8e8c8; --badge-offer-fg: #183818;
+  --badge-rejected-bg: #e8c8c8; --badge-rejected-fg: #581818;
+  --badge-no_response-bg: #d8d0c0; --badge-no_response-fg: #6a5848;
+  --pico-color: #3a2818;
+  --pico-muted-color: #8a7060;
+  --pico-primary: #c8a050;
+  --pico-primary-hover: #b89040;
+  --pico-primary-inverse: #fff8e0;
+  --pico-card-background-color: #f0ebe0;
+  --pico-card-box-shadow: 0 3px 8px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.70);
+  --pico-font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ── bento ── Asymmetric tile layout */
+[data-theme="bento"] {
+  --app-bg: #f7f7f5;
+  --surface-bg: #ffffff;
+  --surface-border: none;
+  --surface-backdrop: none;
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --accent: #1a1a1a;
+  --accent-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: none;
+  --card-shadow: none;
+  --card-radius: 16px;
+  --btn-secondary-bg: #555555;
+  --btn-secondary-color: #ffffff;
+  --nav-color: #333333;
+  --font-ui: -apple-system, "SF Pro Display", system-ui, sans-serif;
+  --badge-applied-bg: #dbeafe; --badge-applied-fg: #1e40af;
+  --badge-reply-bg: #fef9c3; --badge-reply-fg: #854d0e;
+  --badge-interview-bg: #ede9fe; --badge-interview-fg: #4c1d95;
+  --badge-offer-bg: #dcfce7; --badge-offer-fg: #14532d;
+  --badge-rejected-bg: #fee2e2; --badge-rejected-fg: #7f1d1d;
+  --badge-no_response-bg: #f3f4f6; --badge-no_response-fg: #374151;
+  --pico-primary: #1a1a1a;
+  --pico-primary-hover: #333333;
+  --pico-primary-inverse: #ffffff;
+  --pico-card-background-color: #ffffff;
+  --pico-border-radius: 16px;
+  --pico-font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+}
+
+/* ── dark ── Pico built-in dark (chart color overrides only) */
+[data-theme="dark"] {
+  --chart-text: #e0e0e0;
+  --chart-grid: rgba(255, 255, 255, 0.12);
+}
+
+/* ================================================================
+   Application styles — reference all theme tokens above
+   ================================================================ */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  background: var(--app-bg, #f8f9fa) !important;
+  background-attachment: fixed;
+  color: var(--text-primary, inherit);
+  font-family: var(--font-ui, inherit);
+  min-height: 100vh;
+}
+
+/* Force headings to use theme text color — overrides Pico's --pico-h*-color defaults */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary, inherit);
+}
+
+/* Force article cards to use our custom tokens — Pico's --pico-card-background-color
+   override alone is insufficient because Pico may set article{background:#fff} directly */
+article {
+  background: var(--card-bg, rgba(255,255,255,0.15)) !important;
+  border: var(--card-border, none) !important;
+  box-shadow: var(--card-shadow, none) !important;
+  border-radius: var(--card-radius, 0.5rem) !important;
+  backdrop-filter: var(--surface-backdrop, none);
+  -webkit-backdrop-filter: var(--surface-backdrop, none);
+  color: var(--text-primary, inherit);
+}
+
+/* Scoped article header/footer overrides — hardcoded rgba values bypass Pico's CSS
+   variable specificity win (Pico sets vars on :root:not([data-theme="dark"]) at 0-1-1,
+   beating our [data-theme="X"] at 0-1-0; these scoped rules are 0-1-2 and win). */
+[data-theme="glass"] article > header,
+[data-theme="glass"] article > footer {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+[data-theme="cyber"] article > header,
+[data-theme="cyber"] article > footer {
+  background: rgba(0, 255, 200, 0.06) !important;
+  color: #e0ffe8 !important;
+}
+[data-theme="aurora"] article > header,
+[data-theme="aurora"] article > footer {
+  background: rgba(100, 50, 255, 0.10) !important;
+  color: #e8e0ff !important;
+}
+/* Generic fallback: correct text color for remaining themes; background left to Pico */
+article > header,
+article > footer {
+  color: var(--text-primary, inherit);
+}
+
+/* Status badges */
+.status-badge {
+  padding: 0.2em 0.6em;
+  border-radius: 0.5em;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.status-applied    { background: var(--badge-applied-bg,    #e3f2fd); color: var(--badge-applied-fg,    #1565c0); }
+.status-reply      { background: var(--badge-reply-bg,      #fff8e1); color: var(--badge-reply-fg,      #b07d00); }
+.status-interview  { background: var(--badge-interview-bg,  #ede7f6); color: var(--badge-interview-fg,  #5e35b1); }
+.status-offer      { background: var(--badge-offer-bg,      #e8f5e9); color: var(--badge-offer-fg,      #2e7d32); }
+.status-rejected   { background: var(--badge-rejected-bg,   #ffebee); color: var(--badge-rejected-fg,   #c62828); }
+.status-no_response{ background: var(--badge-no_response-bg,#eceff1); color: var(--badge-no_response-fg,#607d8b); }
+
+/* Action buttons layout */
+.actions form  { display: inline; }
+.actions button { padding: 0.2em 0.7em; font-size: 0.8em; margin: 0 0.15em 0.15em 0; width: auto; }
+
+.btn-secondary {
+  background: var(--btn-secondary-bg, #78909c) !important;
+  border-color: var(--btn-secondary-bg, #78909c) !important;
+  color: var(--btn-secondary-color, #fff) !important;
+}
+
+/* ── Nav (enkodi-style sticky top bar, matches Gym) ── */
+.nav {
+  background: var(--surface-bg, rgba(255,255,255,0.1));
+  border-bottom: var(--surface-border, 1px solid rgba(128,128,128,0.2));
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: var(--surface-backdrop, none);
+  -webkit-backdrop-filter: var(--surface-backdrop, none);
+}
+.nav-logo { font-weight: 700; font-size: 1.2rem; color: var(--text-primary); text-decoration: none !important; }
+.nav-links { display: flex; gap: 0.5rem; align-items: center; }
+.nav a, .nav a:hover, .nav a:focus { text-decoration: none !important; }
+.nav-links a {
+  color: var(--nav-color, inherit);
+  text-decoration: none !important;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+.nav-links a:hover { background: color-mix(in srgb, var(--accent, #888) 12%, transparent); }
+.nav-links a.active {
+  background: color-mix(in srgb, var(--accent, #888) 15%, transparent);
+  color: var(--accent, var(--text-primary));
+}
+@media (max-width: 600px) {
+  .nav-links a span { display: none; }  /* icon-only nav on mobile, like Gym */
+}
+
+/* Swiss theme: card left border accent */
+[data-theme="swiss"] article,
+[data-theme="swiss"] .card { border-left: var(--card-border-left) !important; }
+
+/* ── Settings: theme picker grid ── */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 12px;
+  padding: 1rem 0;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 12px;
+  border: 2px solid rgba(128, 128, 128, 0.20);
+  border-radius: var(--card-radius, 10px);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--card-bg, rgba(0,0,0,0.03));
+  backdrop-filter: var(--surface-backdrop, none);
+}
+.theme-card:hover { border-color: var(--accent, #1a73e8); }
+.theme-card.active {
+  border-color: var(--accent, #1a73e8);
+  box-shadow: 0 0 0 2px var(--accent, #1a73e8);
+}
+.theme-card input[type="radio"] { display: none; }
+.theme-name { font-weight: 600; font-size: 0.9em; color: var(--text-primary, inherit); }
+.theme-hint { font-size: 0.78em; color: var(--text-secondary, #666); margin-top: 2px; }
+
+/* Offline page */
+.offline-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  gap: 1rem;
+}
+.offline-page h1 { font-size: 3rem; margin: 0; }

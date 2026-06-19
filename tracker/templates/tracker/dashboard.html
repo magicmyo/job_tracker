@@ -1,0 +1,114 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Dashboard — Job Tracker{% endblock %}
+
+{% block extra_head %}
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if has_data %}
+<div class="grid">
+  <article>
+    <header>Total Applied</header>
+    <h3>{{ kpis.total }}</h3>
+  </article>
+  <article>
+    <header>Reply Rate</header>
+    <h3>{{ kpis.reply_rate }}%</h3>
+  </article>
+  <article>
+    <header>Interview Rate</header>
+    <h3>{{ kpis.interview_rate }}%</h3>
+  </article>
+  <article>
+    <header>Avg Response Time</header>
+    <h3>{% if kpis.avg_response_days is not None %}{{ kpis.avg_response_days }} days{% else %}—{% endif %}</h3>
+  </article>
+</div>
+
+<div class="grid">
+  <article>
+    <header>Funnel</header>
+    <canvas id="funnelChart"></canvas>
+  </article>
+  <article>
+    <header>Status Breakdown</header>
+    <canvas id="breakdownChart"></canvas>
+  </article>
+</div>
+
+<article>
+  <header>Applications per Week</header>
+  <canvas id="overTimeChart" height="80"></canvas>
+</article>
+
+{{ funnel|json_script:"funnel-data" }}
+{{ over_time|json_script:"over-time-data" }}
+{{ breakdown|json_script:"breakdown-data" }}
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const _cs = getComputedStyle(document.documentElement);
+  const _ct = _cs.getPropertyValue('--chart-text').trim();
+  const _cg = _cs.getPropertyValue('--chart-grid').trim();
+  if (_ct) Chart.defaults.color = _ct;
+  if (_cg) Chart.defaults.borderColor = _cg;
+
+  const read = (id) => JSON.parse(document.getElementById(id).textContent);
+  const funnel = read("funnel-data");
+  const overTime = read("over-time-data");
+  const breakdown = read("breakdown-data");
+
+  new Chart(document.getElementById("funnelChart"), {
+    type: "bar",
+    data: {
+      labels: funnel.labels,
+      datasets: [{
+        data: funnel.counts,
+        backgroundColor: ["#1565c0", "#b07d00", "#5e35b1", "#2e7d32"],
+      }],
+    },
+    options: {
+      indexAxis: "y",
+      plugins: { legend: { display: false } },
+      scales: { x: { ticks: { precision: 0 } } },
+    },
+  });
+
+  new Chart(document.getElementById("breakdownChart"), {
+    type: "doughnut",
+    data: {
+      labels: breakdown.labels,
+      datasets: [{
+        data: breakdown.counts,
+        backgroundColor: ["#1565c0", "#b07d00", "#5e35b1", "#2e7d32", "#c62828", "#607d8b"],
+      }],
+    },
+  });
+
+  new Chart(document.getElementById("overTimeChart"), {
+    type: "bar",
+    data: {
+      labels: overTime.labels,
+      datasets: [{
+        label: "Applications",
+        data: overTime.counts,
+        backgroundColor: "#1565c0",
+      }],
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { ticks: { precision: 0 } } },
+    },
+  });
+});
+</script>
+{% else %}
+<article>
+  <p>No data yet. <a href="{% url 'application_add' %}">Add your first application</a> to see your stats.</p>
+</article>
+{% endif %}
+{% endblock %}

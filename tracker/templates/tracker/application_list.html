@@ -1,0 +1,66 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Applications — Job Tracker{% endblock %}
+
+{% block content %}
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+  <h2 style="margin:0">Applications</h2>
+  <span>
+    <a href="{% url 'export_csv' %}" role="button" class="btn-secondary" style="font-size:.85em;padding:.3em .9em">&#11015; Export CSV</a>
+    <a href="{% url 'import_csv' %}" style="font-size:.85em;margin-left:.6em">&#11014; Import CSV</a>
+  </span>
+</div>
+
+{% if object_list %}
+<figure>
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Position</th>
+        <th>Applied</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for app in object_list %}
+      <tr>
+        <td>
+          {% if app.url %}<a href="{{ app.url }}" target="_blank" rel="noopener">{{ app.company }}</a>
+          {% else %}{{ app.company }}{% endif %}
+        </td>
+        <td>{{ app.position }}</td>
+        <td>{{ app.applied_date|date:"d M Y" }}</td>
+        <td><span class="status-badge status-{{ app.status }}">{{ app.get_status_display }}</span></td>
+        <td class="actions">
+          {% if app.can_advance %}
+          <form method="post" action="{% url 'application_advance' app.pk %}">
+            {% csrf_token %}
+            <button type="submit">{{ app.next_status_label }} ✓</button>
+          </form>
+          <form method="post" action="{% url 'application_set_status' app.pk 'rejected' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-secondary">Rejected</button>
+          </form>
+          {% if app.status == 'applied' %}
+          <form method="post" action="{% url 'application_set_status' app.pk 'no_response' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-secondary">No response</button>
+          </form>
+          {% endif %}
+          {% endif %}
+          <a href="{% url 'application_edit' app.pk %}">Edit</a> ·
+          <a href="{% url 'application_delete' app.pk %}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</figure>
+{% else %}
+<article>
+  <p>No applications yet. <a href="{% url 'application_add' %}">Add your first application</a> to start tracking.</p>
+</article>
+{% endif %}
+{% endblock %}

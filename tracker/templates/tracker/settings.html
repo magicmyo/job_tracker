@@ -1,0 +1,39 @@
+{% extends "tracker/base.html" %}
+{% block title %}Settings — Job Tracker{% endblock %}
+{% block content %}
+<h2>Settings</h2>
+
+<form method="post" action="{% url 'settings' %}">
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Color Mode</legend>
+    <div class="theme-grid">
+      {% for mode in color_modes %}
+      <label class="theme-card{% if current_theme == mode.key %} active{% endif %}">
+        <input type="radio" name="theme" value="{{ mode.key }}"
+               {% if current_theme == mode.key %}checked{% endif %}
+               onchange="this.form.submit()">
+        <span class="theme-name">{{ mode.label }}</span>
+        <span class="theme-hint">{{ mode.hint }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Visual Theme</legend>
+    <div class="theme-grid">
+      {% for theme in themes %}
+      <label class="theme-card{% if current_theme == theme.key %} active{% endif %}">
+        <input type="radio" name="theme" value="{{ theme.key }}"
+               {% if current_theme == theme.key %}checked{% endif %}
+               onchange="this.form.submit()">
+        <span class="theme-name">{{ theme.label }}</span>
+        <span class="theme-hint">{{ theme.hint }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+</form>
+{% endblock %}

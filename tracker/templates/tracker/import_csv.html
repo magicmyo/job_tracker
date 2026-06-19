@@ -1,0 +1,27 @@
+{% extends "tracker/base.html" %}
+{% block title %}Import CSV — Job Tracker{% endblock %}
+{% block content %}
+<h2>Import Applications</h2>
+<article>
+  <header>Upload a CSV file</header>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>
+      CSV file
+      <input type="file" name="csv_file" accept=".csv" required>
+    </label>
+    <button type="submit">Import</button>
+  </form>
+  <footer>
+    <small>
+      Required columns: <code>company</code>, <code>position</code>, <code>applied_date</code><br>
+      Optional: <code>url</code>, <code>status</code>, <code>reply_date</code>, <code>interview_date</code>,
+      <code>offer_date</code>, <code>rejected_date</code>, <code>notes</code><br>
+      Date format: <code>YYYY-MM-DD</code> or <code>DD/MM/YYYY</code> &mdash;
+      Status values: <code>applied</code>, <code>reply</code>, <code>interview</code>,
+      <code>offer</code>, <code>rejected</code>, <code>no_response</code>
+    </small>
+  </footer>
+</article>
+<p><a href="{% url 'application_list' %}">&#8592; Back to Applications</a></p>
+{% endblock %}

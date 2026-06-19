@@ -1,0 +1,13 @@
+{% extends "tracker/base.html" %}
+
+{% block title %}Delete Application — Job Tracker{% endblock %}
+
+{% block content %}
+<h2>Delete application</h2>
+<p>Are you sure you want to delete <strong>{{ object.company }} — {{ object.position }}</strong>?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Yes, delete</button>
+  <a href="{% url 'application_list' %}" role="button" class="btn-secondary">Cancel</a>
+</form>
+{% endblock %}
